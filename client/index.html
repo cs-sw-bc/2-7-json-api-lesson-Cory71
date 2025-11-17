@@ -1,0 +1,20 @@
+<html>
+    <script>
+        function fetchGreetings(){
+            const name = document.getElementById("name").value;
+            fetch(`http://localhost:3000/hello/${name}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText = data.message;
+            })
+            .catch(e=>{
+                document.getElementById("message").innerText = "ERRORR";
+            })
+        }
+    </script>
+    <body>
+        <input type="text" id="name" placeholder="type your name"/>
+        <button type="button" onclick="fetchGreetings()">Greet Me!</button>
+        <div id="message"></div>
+    </body>
+</html>
